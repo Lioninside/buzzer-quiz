@@ -1,0 +1,7 @@
+:root { --nacht: #101c3f; --blau: #1c2f66; --hell: #f7f4ea; --a: #ff6b4a; --b: #ffd166; --c: #3ddc97; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { font-family: "Ubuntu", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 700;
+  color: var(--hell); background: var(--nacht); overflow: hidden; -webkit-user-select: none; user-select: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }

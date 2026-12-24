@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<title>Buzzer-Quiz</title>
+<link rel="stylesheet" href="/statik/grund.css">
+<link rel="stylesheet" href="/statik/tv.css">
+<body>
+  <main id="lobby">
+    <div>
+      <h1>Buzzer-Quiz</h1>
+      <p class="gross">Mit dem Handy scannen, Name eintippen, mitspielen!</p>
+      <ul id="dabei"></ul>
+      <p class="fein" id="hinweis"></p>
+    </div>
+    <div class="code"><canvas id="qr"></canvas><p id="adresse"></p></div>
+  </main>
+
+  <main id="frage" hidden>
+    <header><p id="nummer"></p><p id="lage"></p><p id="uhr"></p></header>
+    <h2 id="text"></h2>
+    <ol id="optionen"></ol>
+    <ul id="spieler"></ul>
+  </main>
+
+  <main id="ende" hidden><h1 id="sieger"></h1><ul id="rangliste"></ul></main>
+
+  <footer id="tasten"></footer>
+  <div id="stoerung" hidden>Verbindung zum Spiel unterbrochen …</div>
+  <script src="/statik/qrcode.js"></script>
+  <script src="/statik/netz.js"></script>
+  <script src="/statik/klang.js"></script>
+  <script src="/statik/tv.js"></script>
+</body>
+</html>

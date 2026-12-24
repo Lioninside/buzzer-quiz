@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Buzzer-Quiz</title>
+<link rel="stylesheet" href="/statik/grund.css">
+<link rel="stylesheet" href="/statik/handy.css">
+<body>
+  <main id="hinweis"><h1>Buzzer-Quiz</h1><p id="hinweistext">Verbinde …</p></main>
+
+  <main id="beitreten" hidden>
+    <h1>Buzzer-Quiz</h1>
+    <form id="formular"><label for="name">Dein Name oder Teamname</label>
+      <input id="name" maxlength="14" autocomplete="off" enterkeyhint="go"><button class="haupt">Mitspielen</button></form>
+    <p id="voll" hidden>Es sind schon zehn Handys dabei.</p>
+  </main>
+
+  <main id="lobby" hidden>
+    <h1 class="ich"></h1><p id="warten"></p>
+    <div id="chef" hidden>
+      <h2>Fragen</h2>
+      <div class="wahl" id="auswahl"><button data-wert="gemischt">Gemischt</button><button data-wert="kinder">Kinder</button><button data-wert="erwachsene">Erwachsene</button></div>
+      <h2>Anzahl</h2>
+      <div class="wahl" id="anzahl"><button data-wert="10">10</button><button data-wert="15">15</button><button data-wert="20">20</button></div>
+      <button id="start" class="haupt">Spiel starten</button>
+      <button id="schliessen" class="leise">Spiel schliessen</button>
+    </div>
+    <button id="umbenennen" class="leise">Name ändern</button>
+  </main>
+
+  <main id="spiel" hidden>
+    <header><span class="ich"></span><b id="punkte"></b></header>
+    <button id="buzzer"><span id="buzzertext"></span></button>
+    <div id="antworten" hidden></div>
+    <footer id="leitung" hidden><button id="weiter"></button><button id="pause"></button><button id="abbrechen">Abbrechen</button></footer>
+  </main>
+
+  <main id="ende" hidden>
+    <h1>Fertig!</h1><p id="endstand"></p>
+    <button id="nochmals" class="haupt">Nochmals spielen</button>
+    <button id="einrichten" class="leise">Fragen neu wählen</button>
+    <button id="feierabend" class="leise">Spiel schliessen</button>
+  </main>
+
+  <div id="stoerung" hidden>Keine Verbindung – im gleichen WLAN? Sonst Code neu scannen.</div>
+  <script src="/statik/nosleep.js"></script>
+  <script src="/statik/netz.js"></script>
+  <script src="/statik/handy.js"></script>
+</body>
+</html>

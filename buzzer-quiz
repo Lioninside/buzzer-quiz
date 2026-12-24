@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Startet das Spiel. Beendet sich, wenn es am Fernseher oder Handy geschlossen wird.
+exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/server.py" "$@"

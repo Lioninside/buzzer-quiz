@@ -1,0 +1,51 @@
+body { font-size: 3vh; }
+main { height: 93vh; padding: 4vh 4vw 0; }
+ul, ol { list-style: none; padding: 0; }
+.punkt { flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--f); }
+
+#lobby { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4vw; align-items: center; }
+h1 { font-size: 14vh; line-height: 1; letter-spacing: -.03em; }
+.gross { font-size: 4.6vh; margin: 2.5vh 0 4vh; }
+#dabei { display: flex; flex-wrap: wrap; gap: 1.6vh; min-height: 26vh; align-content: flex-start; }
+#dabei li { display: flex; align-items: center; gap: 1.4vh; padding: 1.2vh 2.4vh; border-radius: 9vh; font-size: 4vh; background: var(--blau); }
+#dabei .weg { opacity: .4; }
+.fein { margin-top: 2.5vh; font-size: 3.2vh; font-weight: 500; }
+.code { background: #fff; color: var(--nacht); border-radius: 3vh; padding: 3vh; text-align: center; }
+#qr { width: 56vh; height: 56vh; display: block; image-rendering: pixelated; }
+#adresse { font-size: 2.6vh; max-width: 56vh; overflow-wrap: anywhere; }
+
+#frage { display: grid; grid-template-rows: 9vh minmax(0, 1fr) auto auto; gap: 2.5vh; }
+#frage header { display: grid; grid-template-columns: 22vw 1fr 22vw; align-items: center; font-size: 3.4vh; }
+#lage { justify-self: center; font-size: 4.6vh; padding: 1vh 3.5vh; border-radius: 9vh; background: var(--blau); white-space: nowrap; }
+#lage.frei { background: var(--c); color: var(--nacht); animation: auf .35s ease-out; }
+#lage.antwort { background: var(--f); color: var(--nacht); animation: auf .35s ease-out; }
+@keyframes auf { from { transform: scale(1.5); } }
+#uhr { justify-self: end; font-size: 7vh; font-variant-numeric: tabular-nums; }
+#text { align-self: center; text-align: center; font-size: 7.6vh; line-height: 1.15; text-wrap: balance; }
+#text.lang { font-size: 6vh; }
+#optionen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; }
+#optionen li { display: flex; align-items: center; gap: 1.4vw; min-height: 19vh; padding: 1.5vh 1.6vw; border-radius: 3vh;
+  background: var(--f); color: var(--nacht); font-size: 4.6vh; line-height: 1.1; overflow-wrap: anywhere; transition: opacity .3s, transform .3s; }
+#optionen b { font-size: 8vh; line-height: 1; }
+#optionen .falsch { opacity: .18; transform: scale(.94); }
+#optionen .richtig { transform: scale(1.05); box-shadow: 0 0 0 1.2vh var(--hell); animation: huepf .6s ease-out 2; }
+@keyframes huepf { 40% { transform: scale(1.05) translateY(-2.5vh); } }
+#spieler { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.4vh; min-height: 9vh; align-items: center; }
+#spieler li { display: flex; align-items: center; gap: 1.2vh; padding: 1.1vh 2vh; border-radius: 2vh; background: var(--blau); font-size: 3.1vh; }
+#spieler .gesperrt, #spieler .weg { opacity: .4; }
+#spieler .gesperrt .name { text-decoration: line-through; }
+#spieler .dran, #spieler .sieger { background: var(--f); color: var(--nacht); transform: scale(1.12); margin: 0 1vh; }
+#spieler .dran .punkt, #spieler .sieger .punkt { background: var(--nacht); }
+
+#ende { display: flex; flex-direction: column; gap: 5vh; text-align: center; justify-content: center; }
+#ende h1 { font-size: 11vh; }
+#rangliste { display: grid; gap: 1.4vh 3vw; grid-auto-flow: column; justify-content: center; grid-auto-columns: minmax(0, 42vw); }
+#rangliste li { display: flex; align-items: center; gap: 2vh; height: 10vh; padding: 0 3vh; border-radius: 2.4vh; background: var(--blau); font-size: 5vh; }
+#rangliste .name { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+#rangliste .erster { background: var(--f); color: var(--nacht); }
+#rangliste .erster .punkt { background: var(--nacht); }
+
+#tasten { height: 7vh; display: flex; justify-content: center; align-items: center; gap: 1.2vh; }
+#tasten button { font-size: 2.1vh; font-weight: 500; background: none; border: .2vh solid #6d7fb8; border-radius: 1.2vh; padding: .6vh 1.6vh; color: #cfd8f7; }
+#tasten button:hover { background: var(--blau); }
+#stoerung { position: fixed; left: 50%; top: 2vh; transform: translateX(-50%); padding: 2vh 3vw; border-radius: 2vh; background: var(--a); color: var(--nacht); font-size: 3.4vh; }
