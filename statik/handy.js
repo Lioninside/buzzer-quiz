@@ -29,6 +29,8 @@ async function uhrVergleichen() {
 const serverzeit = (t = performance.now()) =>
   t + (messungen.length ? messungen.reduce((a, b) => (b.weg < a.weg ? b : a)).versatz : stand.versatz);
 setInterval(uhrVergleichen, 4000);
+// Im Schlaf steht die Uhr mancher Handys still, die alten Messungen sind dann falsch.
+document.addEventListener("visibilitychange", () => { messungen = []; uhrVergleichen(); });
 
 // ---------------------------------------------------------------- Bildschirm wach halten
 // Die eigentliche Schnittstelle dafuer gibt es nur mit HTTPS; NoSleep spielt
@@ -90,6 +92,8 @@ function zeigen(s) {
   if (s.phase !== "frei" && s.phase !== "lesen") gedrueckt = false;   // naechste Gelegenheit
   s.versatz = s.jetzt - performance.now();
   if (!messungen.length) uhrVergleichen();
+  // Wer beim Start gerade schlief, kommt von selbst wieder dazu.
+  if (!s.dabei && vorher && vorher.dabei && !umbenennen) { aktion("beitreten", { name }); return; }
   if (!s.dabei || umbenennen) {
     if ($("beitreten").hidden) { $("name").value = name; seite("beitreten"); }
     return;
@@ -118,7 +122,12 @@ function zeigen(s) {
       const b = el("button", "", `${"ABC"[i]}  ${o}`);
       b.style.background = `var(--${"abc"[i]})`;
       b.disabled = s.falsch.includes(i);
-      b.onclick = () => { for (const x of $("antworten").children) x.disabled = x !== b; aktion("antwort", { wahl: i }); };
+      b.onclick = async () => {
+        const knoepfe = [...$("antworten").children];
+        for (const x of knoepfe) x.disabled = x !== b;
+        const r = await aktion("antwort", { wahl: i });
+        if (!r) knoepfe.forEach((x, j) => { x.disabled = s.falsch.includes(j); });    // nicht angekommen
+      };
       return b;
     }));
     ruheBis = performance.now() + 350;          // der Finger liegt noch vom Buzzern da

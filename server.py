@@ -254,10 +254,6 @@ class Quiz:
                     return d.get("nummer") == self.nummer and self.buzzern(kennung, d.get("zeit"))
                 if was == "antwort":
                     return self._antworten(kennung, d.get("wahl"))
-                if was == "gehen" and self.phase == "lobby":
-                    del self.spieler[kennung]
-                    self.melden()
-                    return True
                 if kennung != self.leitung:
                     return False
             return self._leiten(was, d)
@@ -426,6 +422,9 @@ def handler(quiz: Quiz):
             self.send_header("Cache-Control", "no-store")
             self.send_header("Connection", "close")
             self.end_headers()
+            # Ein Handy ohne WLAN meldet sich nicht ab: nach 10 s ohne Antwort ist es weg.
+            if hasattr(socket, "TCP_USER_TIMEOUT"):
+                self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, 10000)
             quiz.anmelden(h)
             try:
                 while not h.zu and not quiz.schluss.is_set():

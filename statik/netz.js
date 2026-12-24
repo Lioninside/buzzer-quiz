@@ -23,7 +23,12 @@ function verbinden(url, { stand, schluss, verbunden }) {
       puls = setTimeout(los, 1500);
     };
   };
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) los(); });
+  // Bildschirm aus heisst weg: sonst bliebe ein schlafendes Handy in der Leitung.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) return los();
+    clearTimeout(puls);
+    if (quelle) quelle.close();
+  });
   los();
 }
 
