@@ -31,5 +31,5 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--b); outline
 #antworten button { font-size: clamp(20px, 7vw, 32px); color: var(--nacht); overflow-wrap: anywhere; line-height: 1.1; }
 #antworten button:disabled { opacity: .2; }
 #leitung { display: flex; gap: 8px; }
-#leitung button { flex: 1 1 0; min-width: 0; font-size: 14px; font-weight: 500; padding: 4px; min-height: 46px; background: none; border: 2px solid #6d7fb8; }
+#leitung button { flex: 1 1 0; min-width: 0; font-size: clamp(11px, 3.4vw, 14px); font-weight: 500; padding: 4px 2px; min-height: 46px; background: none; border: 2px solid #6d7fb8; }
 #stoerung { position: fixed; inset: auto 10px 10px; padding: 12px; border-radius: 14px; background: var(--a); color: var(--nacht); font-size: 16px; text-align: center; }
